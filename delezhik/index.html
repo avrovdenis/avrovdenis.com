@@ -1,0 +1,232 @@
+<!doctype html>
+<html id="top" lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Делёжик — как разделить расходы в поездке с друзьями</title>
+  <meta name="description" content="Бот в Telegram для общих расходов в поездке. Посмотрите, как разделить траты, учесть разные валюты и узнать, кто кому сколько должен после возвратов.">
+  <meta name="theme-color" content="#fbfaf5">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://avrovdenis.com/delezhik/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="avrovdenis.com">
+  <meta property="og:title" content="Делёжик — как разделить расходы в поездке с друзьями">
+  <meta property="og:url" content="https://avrovdenis.com/delezhik/">
+  <meta property="og:description" content="Бот в Telegram для общих расходов в поездке. Посмотрите, как разделить траты, учесть разные валюты и узнать, кто кому сколько должен после возвратов.">
+  <meta property="og:image" content="https://avrovdenis.com/assets/delezhik.85c37afbfaf7.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Делёжик — как разделить расходы в поездке с друзьями">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avrovdenis.com/#website","url":"https://avrovdenis.com/","name":"avrovdenis.com","inLanguage":"ru"},{"@type":"WebPage","@id":"https://avrovdenis.com/delezhik/#webpage","url":"https://avrovdenis.com/delezhik/","isPartOf":{"@id":"https://avrovdenis.com/#website"},"name":"Делёжик — как разделить расходы в поездке с друзьями","description":"Бот в Telegram для общих расходов в поездке. Посмотрите, как разделить траты, учесть разные валюты и узнать, кто кому сколько должен после возвратов.","inLanguage":"ru","mainEntity":{"@id":"https://avrovdenis.com/delezhik/#main"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Проекты","item":"https://avrovdenis.com/"},{"@type":"ListItem","position":2,"name":"Делёжик","item":"https://avrovdenis.com/delezhik/"}]},{"@id":"https://avrovdenis.com/delezhik/#main","name":"Делёжик","description":"Делите расходы в поездке с друзьями и смотрите, кто кому сколько должен.","url":"https://avrovdenis.com/delezhik/","inLanguage":"ru","@type":"WebApplication","applicationCategory":"TravelApplication","operatingSystem":"Any","sameAs":"https://t.me/delezhik_bot?start=welcome"}]}</script>
+  <link rel="icon" href="/assets/icon.539e59f33669.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/onest-cyrillic-wght-normal.68e5e01d6265.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/onest-latin-wght-normal.052df7453325.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('preparing');document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('preparing'));try{var theme=localStorage.getItem('avrovdenis.theme');if(theme==="dark"||theme==="light")document.documentElement.dataset.theme=theme}catch{}</script>
+  <link rel="stylesheet" href="/assets/core.404c61a352dc.css">
+  <link rel="stylesheet" href="/assets/guide.8f33d785712b.css">
+  <script defer src="/assets/core.f832261953a2.js"></script>
+  <script defer src="/assets/guide.c590c3d1f82e.js"></script>
+</head>
+<body class="page-guide">
+  <a class="skip" href="#content">К содержанию</a>
+  <header class="masthead guide-head wrap">
+      <div class="guide-brand"><a href="/" class="backlink" aria-label="К проектам" title="К проектам"><svg class="icon i-back" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Проекты</span></a><span class="product-title">Делёжик</span></div>
+      <div class="head-links"><button type="button" class="theme icon-button" data-theme-button aria-label="Сменить тему" title="Сменить тему" hidden><svg class="icon i-moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 1 1 11 3a7 7 0 0 0 9.9 10Z"/></svg><svg class="icon i-sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m-14.14 0 1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button> <a class="solid" href="https://t.me/delezhik_bot?start=welcome" rel="noopener noreferrer" target="_blank">Открыть бота <svg class="icon i-diagonal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </header>
+  <main id="content" class="wrap"><h1 class="sr">Делёжик — как разделить расходы в поездке с друзьями</h1>
+  <section aria-label="Как работает Делёжик" class="guide" data-guide>
+    <nav class="tabs" aria-label="Этапы"><a href="#start" data-step="0">Обучение</a><a href="#new-trip" data-step="4">Поездка</a><a href="#invite" data-step="6">Друзья</a><a href="#expense" data-step="9">Расходы</a><a href="#debts" data-step="11">Возврат</a><a href="#checklist" data-step="15">Чек-лист</a></nav>
+    <ol class="steps"><li class="step" id="start" data-group="Обучение">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 1 из 16</p>
+      <h2>Первый запуск</h2>
+      <p class="story">Нажмите «Старт» в чате с ботом и откройте Делёжика. Три короткие подсказки помогут начать. Их можно пропустить на любом шаге.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-01-welcome.1ee3e2b56965.webp" width="390" height="750" alt="Ёжик с чемоданом и первая подсказка о приглашении друзей" fetchpriority="high" draggable="false">
+    </div>
+  </li>
+<li class="step" id="dinner" data-group="Обучение">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 2 из 16</p>
+      <h2>Как делится счёт</h2>
+      <p class="story">Представьте, что вы оплатили ужин на троих за 1 800 ₽. Ваша доля — 600 ₽. Друзьям осталось вернуть вам по 600 ₽.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-02-lesson.a9eaa6636d37.webp" width="390" height="750" alt="Расчёт доли каждого в ужине за 1 800 ₽" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="part" data-group="Обучение">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 3 из 16</p>
+      <h2>Частичный возврат</h2>
+      <p class="story">Друзья переводят деньги привычным способом. В Делёжике вы отмечаете, сколько вам вернули, и сразу видите остаток.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-03-refund.086a3ce4f4d9.webp" width="390" height="750" alt="Подсказка о записи перевода и балансе после возврата" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="skip" data-group="Обучение">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 4 из 16</p>
+      <h2>Пропустить обучение</h2>
+      <p class="story">Создайте поездку или вставьте приглашение от друга. Чтобы вернуться к подсказкам, нажмите знак вопроса или отправьте боту /help.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-04-skip.fce37f8fec6d.webp" width="390" height="750" alt="Стартовый экран с выбором новой поездки или приглашения" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="new-trip" data-group="Поездка">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 5 из 16</p>
+      <h2>Создать поездку</h2>
+      <p class="story">Даша едет в Казань и выбирает рубли для общих расходов. Валюту и курс можно менять при каждой покупке.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-05-create.78b488224e27.webp" width="390" height="750" alt="Форма создания поездки в Казань с выбором валюты" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="first" data-group="Поездка">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 6 из 16</p>
+      <h2>Первый участник</h2>
+      <p class="story">Сначала в поездке только Даша. Пригласите друзей до первой общей покупки. Когда кто-то присоединится, старые траты останутся за теми, кто в них участвовал.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-06-solo.f270496d0032.webp" width="390" height="750" alt="Пустой журнал расходов по Казани" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="invite" data-group="Друзья">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 7 из 16</p>
+      <h2>Приглашение</h2>
+      <p class="story">В «Участниках» нажмите «Пригласить друзей». Отправьте ссылку только своей компании. Она действует семь дней, и её можно отозвать.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-07-invite.95d3fedf55bf.webp" width="390" height="750" alt="Кнопка приглашения и настройка комнат" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="join" data-group="Друзья">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 8 из 16</p>
+      <h2>Вход по ссылке</h2>
+      <p class="story">Влад открывает ссылку и проверяет, кто его пригласил и в какую поездку. После нажатия «Присоединиться» он увидит общие траты.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-08-join.5c9847f392a6.webp" width="390" height="750" alt="Приглашение в Казань с выбором вступить или отказаться" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="friends" data-group="Друзья">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 9 из 16</p>
+      <h2>Своя компания</h2>
+      <p class="story">С Дашей в Казань едут Влад и Тая. У каждой поездки свой список участников. Пары с общим бюджетом могут объединиться в комнату.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-09-company.e9ccdb7a6255.webp" width="390" height="750" alt="Даша, Влад и Тая в списке участников" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="expense" data-group="Расходы">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 10 из 16</p>
+      <h2>Ужин на троих</h2>
+      <p class="story">Даша записывает ужин за 1 800 ₽ и отмечает всех троих. Приложение делит сумму поровну. Если кто-то не ужинал, его можно снять с расчёта.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-10-expense.0dc9f291b8db.webp" width="390" height="750" alt="Ужин за 1 800 ₽ с тремя участниками и плательщиком Дашей" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="balance" data-group="Расходы">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 11 из 16</p>
+      <h2>Баланс Даши</h2>
+      <p class="story">Доля Даши в ужине — 600 ₽. Она заплатила за всех, поэтому Влад и Тая должны вернуть ей ещё по 600 ₽. Всего к получению 1 200 ₽.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-11-payer.31d97542355a.webp" width="390" height="750" alt="Личная доля Даши 600 ₽ и сумма к получению 1 200 ₽" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="debts" data-group="Возврат">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 12 из 16</p>
+      <h2>Сверка Влада</h2>
+      <p class="story">Влад открывает «Сверку» и видит, кому перевести деньги. Сначала идёт его перевод Даше, ниже — долг Таи.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-12-balance.d1262c38266a.webp" width="390" height="750" alt="В сверке Влад видит свой долг и расчёты всей компании" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="pay" data-group="Возврат">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 13 из 16</p>
+      <h2>Перевод 250 ₽</h2>
+      <p class="story">Влад перевёл Даше 250 ₽. Он меняет сумму в форме перевода и сверяет остаток перед сохранением.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-13-pay.b7b827c9a879.webp" width="390" height="750" alt="Форма записи перевода от Влада Даше на 250 ₽" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="remainder" data-group="Возврат">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 14 из 16</p>
+      <h2>Долг уменьшился</h2>
+      <p class="story">Из 600 ₽ Влад уже вернул 250 ₽. Ему осталось перевести 350 ₽. Его доля в расходах на ужин осталась прежней.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-14-remain.f93d1cba231c.webp" width="390" height="750" alt="Журнал Влада с остатком долга 350 ₽" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="result" data-group="Возврат">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 15 из 16</p>
+      <h2>Сколько вернётся</h2>
+      <p class="story">Даша получит ещё 950 ₽. Из них 350 ₽ вернёт Влад и 600 ₽ — Тая. Перевод отражается отдельно и не увеличивает стоимость ужина.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-15-remain.17c44a81d6ad.webp" width="390" height="750" alt="Расход на ужин и отдельная запись о возврате в журнале Даши" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li>
+<li class="step" id="checklist" data-group="Чек-лист">
+    <div class="copy">
+      <p class="position">Казань <b>·</b> Экран 16 из 16</p>
+      <h2>Общий чек-лист</h2>
+      <p class="story">Даша добавила задачу «Проверить бронь», а Влад отметил её выполненной. Участники поездки видят один и тот же список.</p>
+    </div>
+    <div class="phone">
+      <img src="/assets/delezhik-16-checklist.08bc41644749.webp" width="390" height="750" alt="Выполненная задача «Проверить бронь» в списке поездки" loading="lazy" decoding="async" draggable="false">
+    </div>
+  </li></ol>
+    <div class="controls" hidden>
+      <div class="progress"><div></div></div>
+      <div class="turn">
+        <button type="button" class="outline" data-prev><svg class="icon i-back" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Назад</button>
+        <button type="button" class="solid" data-next>Дальше <svg class="icon i-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <span class="sr" role="status" aria-atomic="true"></span>
+    </div>
+  </section>
+  <div class="guide-intro">
+    <div><h2>Делёжик <span>в поездке</span></h2>
+    <p>Записывайте расходы в Telegram, выбирайте участников каждой покупки и смотрите остаток долга. В примере Даша, Влад и Тая едут в Казань. Попробуйте пройти с ними путь от первого ужина до расчёта.</p></div>
+    <a class="solid" href="https://t.me/delezhik_bot?start=welcome" rel="noopener noreferrer" target="_blank">Открыть в Telegram <svg class="icon i-diagonal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div><div class="more">
+    <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Частые вопросы</h2>
+      <div><details><summary>Как разделить покупки, если у пары общий бюджет? <svg class="icon i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>В разделе «Участники» создайте комнату и добавьте в неё двоих. Сверка покажет общий баланс пары. При отдельной покупке можно выбрать конкретных людей. Объединяться в комнаты необязательно.</p></details>
+<details><summary>Можно ли добавить расход по фотографии чека? <svg class="icon i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>В форме расхода выберите «Фото или скриншот» или вставьте изображение из буфера обмена. Распознавание идёт на вашем устройстве. Проверьте сумму и валюту перед сохранением.</p></details>
+<details><summary>Как считать траты в разных валютах? <svg class="icon i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>Записывайте расходы в рублях, долларах США, казахстанских тенге или вьетнамских донгах. Делёжик предложит курс, а вы можете указать фактический для каждой покупки. Сверка ведётся в рублях.</p></details>
+<details><summary>Как работают взаимозачёты? <svg class="icon i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>Если Даша должна Владу 500 ₽, Влад — Тае 500 ₽, а Тая — Даше 500 ₽, задолженности полностью компенсируют друг друга. Когда суммы отличаются, в сверке останутся только необходимые переводы.</p></details>
+<details><summary>Кто видит данные поездки? <svg class="icon i-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></summary><p>У каждой поездки свой состав участников, журнал и чек-лист. Приглашение даёт возможность вступить в поездку любому, кто получит ссылку. Отправляйте её только своим друзьям.</p></details></div>
+    </section>
+    <a class="related" href="/razdelit-schet/">
+    <img src="/assets/razdelit-schet-calculator.16c9f949676e.svg" alt="" loading="lazy" width="100" height="100">
+    <span><span class="label">Ещё один проект</span><strong>Счёт на всех</strong>
+    <span class="summary">Разделите чек в кафе с учётом чаевых и отправьте расчёт друзьям.</span></span><svg class="icon i-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div></main>
+  <footer class="footer wrap">
+    <a class="foot-brand" href="/">avrovdenis.com</a>
+    <a href="/" class="foot-link"><svg class="icon i-back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Все проекты</a>
+  </footer>
+</body>
+</html>
