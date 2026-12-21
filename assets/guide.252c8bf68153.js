@@ -9,6 +9,34 @@
   const progress = box.querySelector('.progress div')
   const indexForHash = () => Math.max(0, slides.findIndex(s=> s.id === location.hash.slice(1)))
   let current = -1
+  const viewer = document.querySelector('.viewer')
+  const viewerImage = viewer.querySelector('img')
+  const viewerScroll = viewer.querySelector('.viewer-scroll')
+  const left = viewer.querySelector('[data-left]')
+  const right = viewer.querySelector('[data-right]')
+  function showScreen() {
+    const source = slides[current].querySelector('img')
+    viewerImage.src = source.src
+    viewerImage.alt = source.alt
+    left.disabled = current === 0
+    right.disabled = current === slides.length-1
+    viewer.querySelector('.viewer-count').textContent = (current+1) + ' / ' + slides.length
+    viewerScroll.scrollTop = 0
+  }
+  if (typeof viewer.showModal === 'function') {
+    for (const zoom of box.querySelectorAll('.zoom')) {
+      zoom.hidden = false
+      zoom.addEventListener('click', () => {
+        showScreen()
+        viewer.showModal()
+      })
+    }
+    viewer.querySelector('[data-close]').addEventListener('click', () => viewer.close())
+    viewerScroll.addEventListener('click', () => viewer.close())
+    left.addEventListener('click', () => select(current-1))
+    right.addEventListener('click', () => select(current+1))
+    viewer.addEventListener('close',()=>slides[current].querySelector('.zoom').focus({preventScroll:true}))
+  }
   function select(index, updateURL = true) {
     if (index === current || index < 0 || index >= slides.length) return
     const slide = slides[index]
@@ -24,6 +52,7 @@
     previous.disabled = !index
     if (current >= 0) status.textContent = `${index+1} из ${slides.length}. ${label}. ${slide.querySelector('.story').textContent}`
     current = index
+    if(viewer.open) showScreen()
     if (updateURL && history.replaceState) {
       try { history.replaceState(null, '', '#' + slide.id) } catch {}
     }
@@ -38,14 +67,14 @@
   window.addEventListener('hashchange', () => select(indexForHash(), false))
   document.addEventListener('keydown', event => {
     if(event.metaKey||event.ctrlKey||event.altKey||event.shiftKey || event.target.closest('input,textarea,select,details')) return
-    if (box.getBoundingClientRect().bottom < 100) return
+    if (!viewer.open && box.getBoundingClientRect().bottom < 100) return
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault()
       select(current + (event.key==='ArrowRight' ? 1 : -1))
     }
   })
   let touch
-  const touchBox = box.querySelector('.steps')
+  for (const touchBox of [box.querySelector('.steps'),viewerScroll]) {
   touchBox.addEventListener('touchstart', event => {
     touch = event.touches.length === 1 ? event.touches[0] : null
   }, {passive:true})
@@ -57,6 +86,7 @@
     if (Math.abs(dx) > 46 && Math.abs(dx) > 1.65 * Math.abs(dy)) select(current + (dx<0?1:-1))
     touch = null
   }, {passive:true})
+  }
   select(indexForHash(), false)
   controls.hidden = false
   box.classList.add('interactive')
