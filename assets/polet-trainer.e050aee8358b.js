@@ -531,11 +531,15 @@ return {names,intervals,goal,day,label,indexOf,lessonId,isReview,due,next,texts,
 
 "use strict";
 const Journal=(()=>{
-const key='avrovdenis.polet.v2';
+const storageName='avrovdenis.polet.v2';
 const format='polet-course-v2';
 const empty=()=>({active:'lesson-1',slots:{},history:[],finished:{},path:{},totals:{count:0,ms:0,runs:0,best:0}});
 const check=ok=>{if(!ok) throw Error('Неверный формат прогресса Полёта')};
-const object=v=>v && typeof v==='object' && !Array.isArray(v);
+const object=v=>v && typeof v==='object' && !Array.isArray(v) &&
+(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null) &&
+!Object.hasOwn(v,'__proto__') && !Object.hasOwn(v,'constructor') && !Object.hasOwn(v,'prototype') &&
+Object.keys(v).length<=160;
+const label=(s,len)=>typeof s==='string' && s.length<=len;
 function num(n,max=Number.MAX_SAFE_INTEGER) {
 check(Number.isFinite(n) && n>=0 && n<=max);
 return n;
@@ -547,48 +551,56 @@ sound:[true,false],colors:[true,false],showBoard:[true,false],guide:[true,false]
 return Object.fromEntries(Object.entries(options).filter(([k,values])=>values.includes(o?.[k])).map(([k])=>[k,o[k]]));
 }
 function restore(data,portable=true) {
+check(object(data) && (data.settings==null||object(data.settings)));
 const old=data?.version===1;
 check((old || data?.format===format && data.version===2) && ['ru','en'].includes(data.lang));
 const settings=prefs(data.settings);
 function read(lang) {
 const src=data[lang], p=empty();
-check(object(src)&&object(src.finished)&&object(src.totals)&&Array.isArray(src.history));
+check(object(src)&&object(src.finished)&&object(src.totals)&&Array.isArray(src.history)&&
+(src.slots==null||object(src.slots))&&(old||src.history.length<=500));
 const allowed=Engine.map(lang,settings.variant).byChar;
 const archived={...Engine.map(lang,'pc').byChar,...Engine.map(lang,'mac').byChar};
-const valid=(s,n=160)=>typeof s==='string' && s.length>0 && s.length<=n && [...s].every(c=>allowed[c]);
+const valid=(s,n=160)=>label(s,n) && s.length>0 && [...s].every(c=>Object.hasOwn(allowed,c));
 function map(o,limit=10000000,alphabet=allowed) {
 check(object(o));
 return Object.fromEntries(Object.entries(o).map(([k,v])=>{check(k.length===1&&Object.hasOwn(alphabet,k));return [k,count(v,limit)]}));
 }
 function faults(list) {
 check(Array.isArray(list) && list.length<=3);
-return list.map(({key,pair,word})=>{
+return list.map(entry=>{
+check(object(entry));
+const {key,pair,word}=entry;
 check(valid(key,1)&&valid(pair,3)&&valid(word,64)&&word.includes(key)&&pair.includes(key));
 return {key,pair,word};
 });
 }
 const isLesson=id=>typeof id==='string'&&Coach.indexOf(id)!==-1;
 const extra=/^(?:text-(?:[1-9]|1[0-4])|custom|timed|words|weak)$/;
+const kind=id=>isLesson(id)?(Coach.isReview(id)?'review':'lesson'):id.startsWith('text-')?'text':id;
 const permitted=id=>isLesson(id)||(!portable&&typeof id==='string'&&extra.test(id));
 for(const k of Object.keys(p.totals)) p.totals[k]=count(src.totals[k]);
 for(const [id,score] of Object.entries(src.finished)) {
 if(!isLesson(id)&&!extra.test(id))continue;
+check(object(score));
 const accuracy=num(score.accuracy,100), speed=count(score.speed);
 if(old && isLesson(id)) {
 if(accuracy>=Coach.goal) p.path[id]={step:3};
 } else p.finished[id]={accuracy,speed};
 }
 p.history=src.history.slice(0,500).map(r=>{
-check(typeof r.title==='string'&&r.title.length<=180 && (isLesson(r.id)||extra.test(r.id)));
+check(object(r)&&label(r.title,180)&&label(r.id,16)&&(isLesson(r.id)||extra.test(r.id)));
+const type=kind(r.id);
+check(old||r.type===type);
 const when=count(r.when,8e15);
-return {id:r.id,type:String(r.type).slice(0,12),title:r.title,when,date:Engine.dayKey(new Date(when)),
+return {id:r.id,type,title:r.title,when,date:Engine.dayKey(new Date(when)),
 count:count(r.count),ms:count(r.ms),attempts:count(r.attempts),errors:count(r.errors),
 accuracy:num(r.accuracy,100),speed:count(r.speed),misses:map(r.misses,1e7,archived),hits:map(r.hits,1e7,archived)};
 });
 if(!old) {
 check(object(src.path));
 for(const [id,r] of Object.entries(src.path)) {
-check(isLesson(id));
+check(isLesson(id)&&object(r));
 const plan={step:count(r.step,3)};
 if(r.focus) plan.focus=faults(r.focus);
 if(r.repair) plan.repair=faults(r.repair);
@@ -600,18 +612,20 @@ p.path[id]=plan;
 }
 }
 for(const [id,s] of Object.entries(src.slots||{})) {
-if(!permitted(id)||old||!s.attempts)continue;
+if(!permitted(id)||old)continue;
+check(object(s));
+if(!s.attempts)continue;
 let item;
 if(isLesson(id)) {
 if(Coach.isReview(id))check(p.finished[Coach.lessonId(id)]&&p.path[id]);
 item=Coach.make(p,lang,id);
 if(s.text!==undefined && item.text!==s.text)continue;
 } else {
-check(s.id===id&&typeof s.title==='string'&&typeof s.caption==='string'&&valid(s.text,100000));
-item={id,type:id.startsWith('text-')?'text':id,title:s.title,caption:s.caption,text:s.text,
+check(s.id===id&&label(s.title,180)&&label(s.caption,512)&&valid(s.text,100000));
+item={id,type:kind(id),title:s.title,caption:s.caption,text:s.text,
 amount:num(s.amount,600),limit:num(s.limit,600000)};
 }
-if(s.pos>=item.text.length)continue;
+if(count(s.pos)>=item.text.length)continue;
 const slot=Engine.exercise(item);
 slot.pos=count(s.pos);slot.elapsed=num(s.elapsed);slot.attempts=count(s.attempts);
 slot.errors=count(s.errors,slot.attempts);
@@ -634,7 +648,7 @@ for(const slot of Object.values(portable[lang].slots))delete slot.text;
 }
 return JSON.stringify(portable);
 }
-return {format,key,empty,restore,exportData};
+return {format,key:storageName,empty,restore,exportData};
 })();
 
 "use strict";
@@ -864,7 +878,7 @@ const interactive=data || code==='Backspace' || code.startsWith('Shift') || code
 const tag=interactive?'button':'div';
 const label=data?(code==='Space'?'Пробел':data.regular):code;
 const attributes=interactive?'data-action="tap" tabindex="-1" aria-label="'+esc(label)+'" data-value="'+code+'"':'';
-return `<${tag} class="key ${isLiteral?'f'+data.finger:'mod'} ${extra}${anchor}" ${attributes} data-code="${code}" style="--n:${n}"><span>${face}</span></${tag}>`;
+return `<${tag} class="key ${isLiteral?'f'+data.finger:'mod'} ${extra}${anchor}" ${attributes} data-code="${code}" data-units="${n}"><span>${face}</span></${tag}>`;
 }
 function buildBoard() {
 const key=keyHTML;
@@ -1383,7 +1397,7 @@ metric('book','Тренировок',totals.runs.toLocaleString('ru-RU'))+
 metric('keyboard','Знаков',totals.count.toLocaleString('ru-RU'))+
 metric('speed','Рекорд скорости',speedLabel(totals.best));
 const historyList=history.length?`<div class="history-list">${history.map(run=>`<div>
-<time>${dateLabel(run.when)}</time><strong>${esc(run.title)}</strong><span>${speedLabel(run.speed)}</span>
+<time>${dateLabel(run.when)}</time><strong></strong><span>${speedLabel(run.speed)}</span>
 <span class="${run.accuracy>=95?'good':''}">${pct(run.accuracy)}</span><span>${Engine.formatTime(run.ms)}</span>
 </div>`).join('')}</div>`:'<p>Здесь появятся результаты завершённых упражнений.</p>';
 const tip=faults.length?
@@ -1395,6 +1409,7 @@ ${recallNotice()}<div class="totals">${summary}</div>
 <div class="week"><div id="chart"></div><div class="hard"><h3>Сложные клавиши</h3>${tip}</div></div>
 <div class="history"><h3>История</h3>${historyList}</div>
 </div>`;
+$$('.history-list strong').forEach((node,i)=>{node.textContent=history[i].title});
 renderGraph();
 }
 function renderGraph() {
@@ -1414,12 +1429,13 @@ const bars=days.map(({d,label,value,ms},i)=>{
 const amount=time?Engine.formatTime(ms):value;
 const hint=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' · '+amount+(time?'':' зн/мин');
 return `<div class="bar ${i===6?'today':''}" title="${hint}"><div>
-<span style="height:${value/max*100}%"><em>${value?amount:''}</em></span>
+<span><em>${value?amount:''}</em></span>
 </div>${label}</div>`;
 }).join('');
 $('#chart').innerHTML=`<div class="chart-heading"><h3>За 7 дней</h3>
 ${switcher('statsPeriod',[['time','Время'],['speed','Скорость']],graphMode,'Показатель')}</div>
 <div class="graph">${bars}</div>`;
+$$('#chart .bar > div > span').forEach((bar,i)=>{bar.style.height=days[i].value/max*100+'%'});
 }
 function showPanel(name,title,content,options={}) {
 const existing=modal.open;
@@ -1466,7 +1482,7 @@ label.textContent=text;
 function helpPanel() {
 const ru=state.lang==='ru';
 const hands=[...(ru?'ФЫВАОЛДЖ':'ASDFJKL;')].map((c,i)=>
-`<kbd style="--label:var(--key${[0,1,2,3,6,2,1,0][i]})" class="${i===3||i===4?'rest':''}">${c}</kbd>`).join('');
+`<kbd class="${i===3||i===4?'rest':''}">${c}</kbd>`).join('');
 const steps=[
 ['Найдите выступы',`Поставьте указательные пальцы на ${ru?'А и О':'F и J'}. Остальные пальцы положите на соседние клавиши, как на схеме.`],
 ['Смотрите на экран','Оранжевый цвет показывает нужную клавишу. Внизу виден палец, которым её нажимать. После удара возвращайте его на основной ряд.'],
